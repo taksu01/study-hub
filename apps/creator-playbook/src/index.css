@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  /* Night-room palette: near-black ink, deep red light, blue-grey fog */
+  --color-ink-950: #07080b;
+  --color-ink-900: #0b0d12;
+  --color-ink-850: #10131a;
+  --color-ink-800: #161a23;
+  --color-ink-700: #222836;
+  --color-ink-600: #323a4b;
+
+  --color-fog-100: #e6e9ef;
+  --color-fog-200: #c9cfda;
+  --color-fog-300: #a3adbe;
+  --color-fog-400: #7d8ca3;
+  --color-fog-500: #5d6b80;
+
+  --color-blood-300: #f08a80;
+  --color-blood-400: #e05a4e;
+  --color-blood-500: #c0392b;
+  --color-blood-600: #9b2c22;
+  --color-blood-700: #6e1f18;
+  --color-blood-900: #2a0c0a;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    @apply bg-ink-900 text-fog-200 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Faint red room-light glow behind the page */
+.room-glow {
+  background:
+    radial-gradient(60rem 40rem at 50% -10%, rgb(192 57 43 / 0.16), transparent 60%),
+    radial-gradient(40rem 30rem at 100% 100%, rgb(93 107 128 / 0.12), transparent 60%);
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.55; }
+  94% { opacity: 1; }
+  96% { opacity: 0.7; }
+  97% { opacity: 1; }
+}
+.flicker { animation: flicker 6s infinite; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+.shake { animation: shake 0.35s ease-in-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flicker, .shake { animation: none; }
+}

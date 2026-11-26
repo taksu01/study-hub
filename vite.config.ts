@@ -6,6 +6,7 @@ const APP_PORTS: Record<string, number> = {
   'invest-study': 5176,
   'math-speeed': 5177,
   'dev-study': 5178,
+  'creator-playbook': 5179,
 }
 
 const proxy = Object.fromEntries(
