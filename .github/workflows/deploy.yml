@@ -34,17 +34,19 @@ jobs:
       - run: npm run build -w invest-study
       - run: npm run build -w math-speeed
       - run: npm run build -w ai-study
+      - run: npm run build -w dev-study
 
       - name: Assemble output
         run: |
           mkdir output
           touch output/.nojekyll
           cp landing/index.html output/index.html
-          mkdir -p output/bitcoin-study output/invest-study output/math-speeed output/ai-study
+          mkdir -p output/bitcoin-study output/invest-study output/math-speeed output/ai-study output/dev-study
           cp -r apps/bitcoin-study/dist/* output/bitcoin-study/
           cp -r apps/invest-study/dist/* output/invest-study/
           cp -r apps/math-speeed/dist/* output/math-speeed/
           cp -r apps/ai-study/dist/* output/ai-study/
+          cp -r apps/dev-study/dist/* output/dev-study/
 
       - uses: actions/upload-pages-artifact@v3
         with:
